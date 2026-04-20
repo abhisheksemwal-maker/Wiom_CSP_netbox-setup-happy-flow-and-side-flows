@@ -1,14 +1,12 @@
 # APK
 
-Prebuilt APKs are attached to the **Releases** page on this repo (when available).
+Prebuilt APK is attached to the **[Releases](../../releases)** page.
 
 ## Latest
 
-Check the [Releases tab](../../releases) for the most recent `app-mock-debug.apk` artifact.
+**[v2.2.1 — Derailment Preview APK](https://github.com/abhisheksemwal-maker/Wiom_CSP_netbox-setup-happy-flow-and-side-flows/releases/tag/v2.2.1-derailment-preview)** (~99 MB)
 
-## Flavor = `mock`
-
-Always download the `mock` flavor for design review — it ships with the NetBox Setup Control Panel and `DebugDerailmentController`. `staging` and `prod` flavors do **not** expose those surfaces.
+Includes happy flow + Phase 8 derailment parity (S26 countdown, S28 OOR copy, S29 sheet, S29b Recheck, Trust Line, debug seeding).
 
 ## Install
 
@@ -17,16 +15,16 @@ adb install app-mock-debug.apk
 adb shell am start -n com.wiom.csp.staging/.MainActivity
 ```
 
-See [`../BUILD.md`](../BUILD.md) for full prerequisites + troubleshooting.
+If a prior `com.wiom.csp` (prod) install exists, uninstall it first:
+
+```bash
+adb uninstall com.wiom.csp
+```
+
+## Flavor
+
+This is the `mock` flavor — package `com.wiom.csp.staging` — ships with the NetBox Setup Control Panel and `DebugDerailmentController`. Release / production flavors do not expose those surfaces.
 
 ## Building from source
 
-If no artifact is attached yet, or you want to build the latest `release-01`:
-
-```bash
-git clone https://github.com/wiom-tech/wiom-csp-app-apr09.git
-cd wiom-csp-app-apr09
-git checkout release-01
-./gradlew :app:assembleMockDebug
-# APK lands at app/build/outputs/apk/mock/debug/app-mock-debug.apk
-```
+Only needed if you want to patch the code. See [`../BUILD.md`](../BUILD.md).

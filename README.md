@@ -41,4 +41,8 @@ Design-handoff repo for the redesigned 31-screen NetBox setup wizard in the Wiom
 
 ## Simulating the flow
 
-The mock APK ships with a **debug control panel** that lets you jump to any screen and walk the derailment flow without needing real backend state. See [`PM_GUIDE.md`](./PM_GUIDE.md#simulate-on-device) for the 3-step recipe.
+1. Grab the prebuilt APK from the repo's **[Releases](../../releases)** page (no Gradle build needed).
+2. `adb install app-mock-debug.apk`
+3. Launch → Home → **"NetBox Setup — Control Panel"** → tap any screen, or the pink "▶ Walk derailment flow" button for side flows.
+
+Full recipe: [`PM_GUIDE.md`](./PM_GUIDE.md#2--install-the-apk).

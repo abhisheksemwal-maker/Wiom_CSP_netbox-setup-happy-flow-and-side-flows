@@ -1,6 +1,8 @@
 # Build Instructions
 
-How to produce the mock-debug APK from the upstream source and install it on an Android device.
+**Most reviewers don't need to build from source.** A prebuilt mock-debug APK is attached to this repo's [Releases](../../releases) page — download it and jump to §3 Install.
+
+This doc is for engineers who want to patch the code and build a fresh APK.
 
 ## Prerequisites
 

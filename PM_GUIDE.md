@@ -9,19 +9,23 @@ A ~20-minute walkthrough to get oriented.
 3. [`docs/specs/Install_Flow_Visual_Spec_v2.2.0.md`](./docs/specs/Install_Flow_Visual_Spec_v2.2.0.md) — screen-by-screen spec. Use §Table of Contents; don't read linearly.
 4. [`docs/specs/Derailment_Addendum_v2.2.1.md`](./docs/specs/Derailment_Addendum_v2.2.1.md) — Phase 8 side-flow parity against Flutter. Read before tapping the "Walk derailment flow" button on device (5 min).
 
-## 2 · Build + install the APK
+## 2 · Install the APK
 
-See [`BUILD.md`](./BUILD.md). Short version:
+No source clone needed. A prebuilt `app-mock-debug.apk` is attached to the repo's [Releases](../../releases) page.
 
 ```bash
-git clone https://github.com/wiom-tech/wiom-csp-app-apr09.git
-cd wiom-csp-app-apr09
-git checkout release-01
-./gradlew :app:assembleMockDebug
-adb install app/build/outputs/apk/mock/debug/app-mock-debug.apk
+# Download app-mock-debug.apk from the latest Release, then:
+adb install app-mock-debug.apk
+adb shell am start -n com.wiom.csp.staging/.MainActivity
 ```
 
-App package on device: `com.wiom.csp.staging` (v1.5.1-mock).
+If a prior `com.wiom.csp` (prod) install exists, uninstall it first:
+
+```bash
+adb uninstall com.wiom.csp
+```
+
+App package on device: `com.wiom.csp.staging` (v1.5.1-mock). If you want to rebuild the APK yourself, see [`BUILD.md`](./BUILD.md).
 
 ## 3 · Simulate on device
 
