@@ -7,6 +7,7 @@ A ~20-minute walkthrough to get oriented.
 1. [`docs/decisions/key-decisions.md`](./docs/decisions/key-decisions.md) — *why* the redesign looks the way it does (10 min).
 2. [`docs/state-machines/install-state-machine.md`](./docs/state-machines/install-state-machine.md) — the state→banner→CTA contract (5 min).
 3. [`docs/specs/Install_Flow_Visual_Spec_v2.2.0.md`](./docs/specs/Install_Flow_Visual_Spec_v2.2.0.md) — screen-by-screen spec. Use §Table of Contents; don't read linearly.
+4. [`docs/specs/Derailment_Addendum_v2.2.1.md`](./docs/specs/Derailment_Addendum_v2.2.1.md) — Phase 8 side-flow parity against Flutter. Read before tapping the "Walk derailment flow" button on device (5 min).
 
 ## 2 · Build + install the APK
 
@@ -51,9 +52,11 @@ Tap the pink button **"▶ Walk derailment flow (S26 → S28 → S29)"** at the 
 
 Expected sequence:
 - **S26** — MM:SS countdown runs; on timeout CTA morphs to "दोबारा चेक करें / Check Again"
-- **S28** — optical power out-of-range copy appears; Trust Line link in top-right
-- **S29** — speed test completes; "Are you getting 30-40 Mbps?" sheet fires regardless of pass/fail
+- **S28** — optical power out-of-range copy appears; Trust Line link in top-right. On 2nd+ OOR the body copy switches from "Check optical fiber" to "Check logs on ISP portal" (`opticalPowerFailedCount`-driven).
+- **S29** — speed test completes; "Are you getting 30-40 Mbps?" sheet fires regardless of pass/fail (Flutter `isDismissible: false` parity)
 - **S29b** — tap "No" on the sheet → lands here with 2 checklist items + disabled "Re-check speed" CTA until both checked
+
+For the full contract on each step see [`docs/specs/Derailment_Addendum_v2.2.1.md`](./docs/specs/Derailment_Addendum_v2.2.1.md).
 
 ### 3d. Reset state
 Control panel has a **"🗑 Reset wizard state"** button that clears SharedPreferences-backed resume + derailment state. Use this between test runs.
